@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file. The format foll
 - Sign the macOS application with a Developer ID and have Apple notarize it, for who builds it
   with theirs (build)
 
+### Changed
+- Draw as buttons what stops the synchronization of a folder and what removes a device from the
+  group, which looked like text (desktop)
+
 ### Fixed
 - Synchronize on a Mac the files whose accented name an application wrote decomposed, instead of
   reporting them in error (core)
