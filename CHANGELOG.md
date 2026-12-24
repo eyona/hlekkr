@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Synchronize on a Mac the files whose accented name an application wrote decomposed, instead of
+  reporting them in error (core)
+
 ## [0.14.3] - 2026-12-17
 
 ### Changed

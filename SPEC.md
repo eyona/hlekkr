@@ -220,7 +220,8 @@ folder key and its generation (section 14).
 
 ### File (index entry)
 
-Relative `path` (NFC-normalized, `/` separator), `type` (file, directory, symbolic link), `size`,
+Relative `path` (NFC-normalized, `/` separator; on macOS a decomposed name of the disk is read
+composed, D66), `type` (file, directory, symbolic link), `size`,
 `mtime`, `mode`, `deleted`, `version` (version vector per device), `blocks` (list of SHA-256 hashes
 of fixed-size 1 MiB blocks), `ancestors` (digests of the earlier contents this version was made
 from, D62).

@@ -1452,3 +1452,19 @@ desktop application had no button.
 - Verification: `TestScanFollowsIndexOrder` (names around `/`), `TestScanRandomTrees` (random
   names, several pages, files and subtrees removed), `TestScanMemoryDoesNotFollowTheIndex` (4 MB
   at most for 40,000 entries; 24 MB with the index loaded). The simulation: 1,000 scenarios.
+
+## D66. Accented names on a Mac: the composed form, whatever the disk holds (2026-12-24)
+
+- Applications on a Mac often write accented names decomposed ("e" then an accent). The index and
+  the protocol know the composed form only (NFC, `SPEC.md` §7): such a file was in error and
+  stayed on the Mac (D57). In French, that is a good part of a Documents folder.
+- Apple's filesystems (APFS, HFS+) find one file under both forms. So a directory is read with its
+  names composed (`fsys.BasicFS.ReadDir`), on macOS alone, and everything above works on the
+  composed name. The file keeps on the disk the name it had: nothing is renamed.
+- A foreign or network disk may tell the forms apart. A name is given composed only when the
+  composed name leads to the very same file (`os.SameFile`); otherwise it stays as it is and is
+  reported, as before. The check costs one `lstat` per decomposed name.
+- Rejected: renaming the files on the disk to the composed form, which changes a person's files
+  under the application that wrote them; normalizing on Linux too, where the two forms are two
+  files.
+- Verification: `TestDecomposedNames`, on the real disk of a Mac: sent, changed elsewhere, deleted.
