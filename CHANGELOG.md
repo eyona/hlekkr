@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+- The macOS application carries the daemon: a button starts it, and macOS then does with each
+  session; an icon in the menu bar, notifications of the problems, opening with the session
+  (desktop)
+- Sign the macOS application with a Developer ID and have Apple notarize it, for who builds it
+  with theirs (build)
+
 ### Fixed
 - Synchronize on a Mac the files whose accented name an application wrote decomposed, instead of
   reporting them in error (core)
