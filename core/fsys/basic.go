@@ -171,6 +171,21 @@ func (b *BasicFS) Rename(oldname, newname string) error {
 	return os.Rename(po, pn)
 }
 
+func (b *BasicFS) RenameNew(oldname, newname string) error {
+	po, err := b.resolve(oldname)
+	if err != nil {
+		return err
+	}
+	pn, err := b.resolve(newname)
+	if err != nil {
+		return err
+	}
+	if err := renameNew(po, pn); err != nil {
+		return &os.LinkError{Op: "rename", Old: po, New: pn, Err: err}
+	}
+	return nil
+}
+
 func (b *BasicFS) Symlink(target, name string) error {
 	p, err := b.resolve(name)
 	if err != nil {

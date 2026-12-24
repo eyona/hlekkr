@@ -24,6 +24,7 @@ type ScanStats struct {
 	Changed int // new or modified entries
 	Deleted int // entries newly marked deleted
 	Busy    int // files skipped because they changed while being hashed
+	Unquiet int // names to compose once nothing changes there (ComposeQuiet)
 }
 
 const (
@@ -99,7 +100,8 @@ func (c *indexCursor) rest() error {
 }
 
 // Scan walks the folder and records local changes in the index, each with a
-// new version. It never modifies the filesystem.
+// new version. It never modifies the filesystem, but for
+// the names that composeName writes in their other form.
 func (f *Folder) Scan(ctx context.Context) (ScanStats, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -200,6 +202,25 @@ func (f *Folder) Scan(ctx context.Context) (ScanStats, error) {
 		}
 		steps := make([]step, 0, len(entries))
 		for _, e := range entries {
+			name := path.Join(dir, e.Name())
+			if f.ignored(name) {
+				continue
+			}
+			if !norm.NFC.IsNormalString(name) || !utf8.ValidString(name) {
+				composed, err := f.composeName(name, e)
+				if err != nil {
+					// Nothing is taken for deleted meanwhile, under
+					// either form.
+					unknown = append(unknown, name, norm.NFC.String(name))
+					if errors.Is(err, errUnquiet) {
+						stats.Unquiet++
+					} else {
+						f.scanFileError(name, err)
+					}
+					continue
+				}
+				e = composed
+			}
 			steps = append(steps, step{key: e.Name(), e: e})
 			if e.IsDir() {
 				steps = append(steps, step{key: e.Name() + "/", e: e, into: true})
@@ -219,14 +240,6 @@ func (f *Folder) Scan(ctx context.Context) (ScanStats, error) {
 						return err
 					}
 				}
-				continue
-			}
-			if f.ignored(name) {
-				continue
-			}
-			if !utf8.ValidString(name) || !norm.NFC.IsNormalString(name) {
-				f.scanFileError(name, errors.New("name is not valid NFC Unicode, not synchronized"))
-				unknown = append(unknown, name)
 				continue
 			}
 			prev, seenCtime, err := cur.take(name)

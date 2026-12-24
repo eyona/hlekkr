@@ -1558,3 +1558,24 @@ desktop application had no button.
 - Verification: `make ios-test`, on a simulator: the application pairs with a second core, receives,
   sends, stops and starts again; each screen is drawn. The discovery test skips itself where nobody
   allowed the local network; its code was run apart. Not run on an iPhone yet.
+
+## D70. Accented names on Linux: the file is renamed to the composed form (2026-12-24)
+
+- Seen on 2026-12-24: files copied from a Mac to a Linux server by something else than this tool
+  keep their decomposed names. They stayed in error there, for a difference nobody can see, and D66
+  does nothing for them: on Linux the two forms are two files, and the composed name opens nothing.
+- So the scan renames such an entry, file or directory, to the composed form (`composeName`), then
+  synchronizes it. The name reads the same; the content is not touched. An event says it
+  (`name-composed`). This is what Syncthing does by default (`autoNormalize`).
+- Nothing is overwritten: the kernel checks and renames in one operation (`renameat2`,
+  `RENAME_NOREPLACE`). Where both forms exist, neither is touched and the error says to rename one.
+  Where the filesystem does not know that operation, the name is reported as before.
+- Not before a minute without any change in what is named, everything under it for a directory: a copy
+  under way (`rsync` renames its temporary file at the end) would lose its file. Nothing is taken for
+  deleted in the meantime, under either form.
+- On Linux only: a Mac needs no renaming (D66), and Android's storage is left as it was.
+- It changes what D66 rejected, renaming under the application that wrote the file, for Linux alone:
+  a program that keeps the decomposed name would not find its file again. Rejected: keeping a table
+  of the two names, consulted by every access to the disk.
+- Verification: `TestComposeNames`, `TestComposeWaitsForQuiet`, `TestComposeOverwritesNothing`,
+  `TestComposeReplacedFile`, on the simulated disk; `TestRenameNew`, on Linux.

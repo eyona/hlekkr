@@ -324,7 +324,11 @@ func (m *MemFS) RemoveAll(name string) error {
 	return nil
 }
 
-func (m *MemFS) Rename(oldname, newname string) error {
+func (m *MemFS) Rename(oldname, newname string) error { return m.rename(oldname, newname, true) }
+
+func (m *MemFS) RenameNew(oldname, newname string) error { return m.rename(oldname, newname, false) }
+
+func (m *MemFS) rename(oldname, newname string, replace bool) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	op, ob, err := m.parent(oldname)
@@ -343,7 +347,7 @@ func (m *MemFS) Rename(oldname, newname string) error {
 		return &fs.PathError{Op: "rename", Path: newname, Err: ErrInvalidName}
 	}
 	if existing, ok := np.children[nb]; ok {
-		if existing.isDir() != n.isDir() {
+		if !replace || existing.isDir() != n.isDir() {
 			return &fs.PathError{Op: "rename", Path: newname, Err: fs.ErrExist}
 		}
 		if existing.isDir() && len(existing.children) > 0 {

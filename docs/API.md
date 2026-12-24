@@ -168,7 +168,7 @@ Each event has `id` (increasing), `type`, `time`, and depending on the case `fol
   `folder-devices-changed`, `folder-offered`, `folder-offer-ignored`, `folder-state`,
   `folder-error`, `watch-error`;
 - sync: `local-index-changed`, `item-synced`, `remote-entry-rejected`, `conflict`,
-  `conflict-resolved`, `file-error`, `mass-deletion-pending`, `mass-deletion-confirmed`;
+  `conflict-resolved`, `name-composed` (a decomposed name was written composed, D70), `file-error`, `mass-deletion-pending`, `mass-deletion-confirmed`;
 - network: `network-changed` (`message`: the network), `folder-network` (`message`: the policy,
   or the new maximum size on mobile data), `mobile-data-cap` (`message`: the new monthly cap);
 - devices: `device-added`, `device-connected`, `device-disconnected`, `device-rejected`,

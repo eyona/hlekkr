@@ -125,6 +125,7 @@ const (
 	EventLocalIndexChange EventType = "local-index-changed"
 	EventRemoteRejected   EventType = "remote-entry-rejected"
 	EventItemSynced       EventType = "item-synced"
+	EventNameComposed     EventType = "name-composed"
 )
 
 // Event is emitted by the engine. Sinks must not block.

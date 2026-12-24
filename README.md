@@ -144,8 +144,9 @@ and `~/.local/state/hlekkr`. What differs:
   clears its temporary ones.
 - File changes come from FSEvents, one watch for a whole folder whatever its size.
 - Applications on a Mac often write accented names in the decomposed form of Unicode: they are
-  synchronized under the composed form, and keep on the disk the name they have. Elsewhere such a name
-  is reported and not synchronized.
+  synchronized under the composed form, and keep on the disk the name they have. On Linux, where
+  the two forms are two files, the daemon renames such a file to the composed form, once nothing
+  has changed there for a minute; if both exist, it touches neither and reports it.
 - The daemon dials from any port, not from its listening one: a device behind a firewall has to be
   the one that calls the Mac, or has to let it in.
 - The daemon alone sends no desktop notification (it does through `notify-send`): the application

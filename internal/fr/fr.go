@@ -63,6 +63,7 @@ var Event = map[string]string{
 	"folder-offer-ignored":   "dossier proposé ignoré",
 	"conflict":               "conflit",
 	"conflict-resolved":      "conflit résolu",
+	"name-composed":          "accents du nom réécrits",
 	"key-rotation-needed":    "clé de dossier à renouveler",
 	"key-rotated":            "clé de dossier renouvelée",
 	"device-rejected":        "connexion d'un appareil inconnu refusée",

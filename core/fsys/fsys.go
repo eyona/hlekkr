@@ -44,6 +44,10 @@ type FS interface {
 	// directory (trash expiry, stale temporary files).
 	RemoveAll(name string) error
 	Rename(oldname, newname string) error
+	// RenameNew is Rename when nothing has newname yet, and ErrExist
+	// otherwise: one operation, which overwrites nothing whatever happens
+	// meanwhile. ErrUnsupported where the system has no such thing.
+	RenameNew(oldname, newname string) error
 	Symlink(target, name string) error
 	Readlink(name string) (string, error)
 	Chtimes(name string, mtime time.Time) error

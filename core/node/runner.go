@@ -274,6 +274,9 @@ func (r *runner) cycle(scan bool) cycleResult {
 			if st.Busy > 0 {
 				res.retryAfter = busyRetry
 				res.scanOnRetry = true
+			} else if st.Unquiet > 0 {
+				res.retryAfter = engine.ComposeQuiet
+				res.scanOnRetry = true
 			}
 		}
 		scan = false
