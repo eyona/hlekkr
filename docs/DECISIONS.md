@@ -1524,3 +1524,37 @@ desktop application had no button.
   application in SwiftUI, a second interface to maintain for what one already does.
 - Verification: `windowOnAMac` (the window, against a made-up Mac), `notices.test.js`,
   `TestOpenLog`; `.github/macos-app.sh` runs the daemon and the window from the disk image.
+
+## D69. iOS: the application, while it is open (2026-12-24)
+
+- Requested, by someone who has an iPhone. `SPEC.md` §2 is amended. A first step: pairing, folders,
+  problems and conflicts, synchronization while the application is open. The photos and waking up in
+  the background are the next one: they go through PhotoKit and the system's own schedule.
+- The same core and the same `mobile/` package as on Android, as a framework (`make
+  ios-framework`). Nothing in the core knows iOS but the file change notification, which FSEvents
+  does not offer there: the folders are read again when the application opens, and at the usual
+  interval. Only Files, beside it or behind it, changes them meanwhile.
+- iOS freezes an application a few seconds after it leaves the screen, and takes its sockets back: a
+  core left running would come back deaf. So it stops there, after a last `SyncOnce` (20 s at most),
+  and starts again with the application (`Device.swift`). Stopping waits for the requests under way,
+  and starting for the stop (`Runtime.swift`).
+- The folders are in the application's Documents. The core is given `~/Documents/<name>`, never the
+  whole path: the system moves an application's data, at an update for one, and the folder would then
+  be missing (`root-missing`).
+- The phone is found, and announced, with Bonjour, by the application: Go's multicast needs an
+  entitlement Apple grants on request. The rules are those of `docs/PROTOCOL.md` (announced during a
+  pairing, or near a known device), and so are the records. iOS asks the person for the local
+  network at the first search, which is thus not made before the first pairing.
+- The secrets are in the Keychain, on this phone only, and the state is left out of the backups: one
+  without the other would bring back an identity with an empty index. For the same reason, a first use
+  deletes what an earlier installation left in the Keychain, which outlives the application
+  (`docs/CRYPTO.md` §1).
+- iOS tells no application the name of the phone: it is asked for at first use.
+- The project is a hand-written `App.xcodeproj` that reads its folders as they are: no generator, and
+  no file to declare. It repeats the project's name and version (`App.xcconfig`), which
+  `TestIOSNames` checks. Who signs says so in a file git ignores.
+- Rejected: Kotlin or a web view shared with Android (a runtime to carry, for a dozen screens); a
+  permanent background mode, such as silent audio, which Apple refuses and the battery pays.
+- Verification: `make ios-test`, on a simulator: the application pairs with a second core, receives,
+  sends, stops and starts again; each screen is drawn. The discovery test skips itself where nobody
+  allowed the local network; its code was run apart. Not run on an iPhone yet.

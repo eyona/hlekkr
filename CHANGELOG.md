@@ -7,6 +7,8 @@ All notable changes to this project are documented in this file. The format foll
 ## [Unreleased]
 
 ### Added
+- iOS application: pairing by QR code, folders in Files, problems and conflicts, synchronization
+  while it is open (ios)
 - The macOS application carries the daemon: a button starts it, and macOS then does with each
   session; an icon in the menu bar, notifications of the problems, opening with the session
   (desktop)

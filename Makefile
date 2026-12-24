@@ -10,8 +10,10 @@ VERSION   ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo de
 LDFLAGS   := -s -w -X hlekkr/core/brand.Version=$(VERSION)
 PKGVER    ?= $(shell sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)
 MACOS_MIN ?= 13.0
+IOS_MIN   ?= 17.0
+SIMULATOR ?= iPhone 17
 
-.PHONY: check vet test race build build-arm64 build-macos proto notices icon sim e2e e2e-big fuzz shell-test dist android-aar android-apk android-release desktop desktop-test site site-card clean
+.PHONY: check vet test race build build-arm64 build-macos proto notices icon sim e2e e2e-big fuzz shell-test dist android-aar android-apk android-release ios-framework ios-test desktop desktop-test site site-card clean
 
 check: vet test shell-test
 
@@ -104,6 +106,16 @@ android-apk: android-aar
 android-release: android-aar
 	cd android && JAVA_HOME=$(JAVA_HOME_GRADLE) ANDROID_HOME=$(ANDROID_HOME) ./gradlew assembleRelease --console=plain
 
+# iOS application (D69), on a Mac with Xcode: the core as a framework, which
+# the project links, then the tests, on the simulator that SIMULATOR names.
+ios-framework:
+	gomobile bind -target=ios,iossimulator -iosversion $(IOS_MIN) -trimpath \
+		-ldflags '$(LDFLAGS)' -o ios/Frameworks/Core.xcframework ./mobile
+
+ios-test: ios-framework
+	xcodebuild test -quiet -project ios/App.xcodeproj -scheme App -derivedDataPath ios/build \
+		-destination 'platform=iOS Simulator,name=$(SIMULATOR)'
+
 # Desktop application (Qt 6, qmake): desktop/build/, then its tests, which
 # need no display.
 desktop:
@@ -121,4 +133,4 @@ site-card:
 	node site/card.js
 
 clean:
-	rm -rf bin android/app/build android/app/libs/hlekkr.aar desktop/build site/dist
+	rm -rf bin android/app/build android/app/libs/hlekkr.aar ios/Frameworks ios/build desktop/build site/dist

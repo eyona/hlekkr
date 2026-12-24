@@ -9,7 +9,7 @@ bibliothèques Android, listées dans l'application (Réglages, Licences).
 Fichier produit par « make notices » : ne pas le modifier à la main.
 
 -- Go (bibliothèque standard et runtime)
--- golang.org/x/mobile (application Android seulement)
+-- golang.org/x/mobile (applications Android et iOS seulement)
 -- golang.org/x/net
 -- golang.org/x/sys
 -- golang.org/x/text

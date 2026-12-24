@@ -30,6 +30,9 @@ construction: `docs/CRYPTO.md`, to be changed **before** the code it describes.
   `android/app/build.gradle.kts`, license checked.
 - `make android-aar`, `make android-apk`: Go core as an AAR, then the debug APK.
   `make android-release`: the unsigned release APK, the one F-Droid builds (D59).
+- `make ios-framework`, `make ios-test` (on a Mac with Xcode, D69): Go core as a framework, then the
+  iOS app's tests on the simulator `SIMULATOR` names; `TEST_RUNNER_GRAB_DIR=dir make ios-test` also
+  saves a picture of each screen. Not part of `make check`, which checks its names and labels.
 - `make desktop`, `make desktop-test`: the Qt Quick application (`desktop/`, Qt 6 and qmake) and
   its tests, which run without a display; `GRAB_DIR=dir make desktop-test` also saves a picture
   of each view (the README's `docs/img/bureau*.png` are `folder`, `pair-code` and `new-folder`).
@@ -52,11 +55,12 @@ construction: `docs/CRYPTO.md`, to be changed **before** the code it describes.
 
 ## Conventions
 
-- Code, identifiers, comments and documentation in English. Interface text (Android app, panel,
+- Code, identifiers, comments and documentation in English. Interface text (Android and iOS apps, panel,
   `hlekkrctl` output) stays in French.
 - Commits: one line, in English, with a Conventional Commits prefix (`feat(android): ...`,
   `fix(core): ...`). Releases: `release: vX.Y.Z`, tag `vX.Y.Z`, `CHANGELOG.md`, and the version
-  in `android/app/build.gradle.kts`, `packaging/arch/PKGBUILD` and `shell/manifest.json`. Each
+  in `android/app/build.gradle.kts`, `ios/App.xcconfig`, `packaging/arch/PKGBUILD` and
+  `shell/manifest.json`. Each
   release also says what it changes for the phone, in 500 characters at most, in
   `fastlane/metadata/android/{en-US,fr-FR}/changelogs/<versionCode>.txt` (`make check` fails
   without them).

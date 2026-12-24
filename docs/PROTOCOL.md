@@ -70,6 +70,10 @@ address); a device that is searching accepts them like the others. It does not a
   give to the core); a phone frozen by Android (app in the background) no longer answers, and a
   computer that has seen it calls it in vain for 15 minutes at most.
 
+On iOS, the application does both with Bonjour, the core's multicast being refused by the system
+(D69): the same service, instance name and TXT record, by the same two rules. The system answers the
+queries, and gives the IPv6 addresses too.
+
 ## Version
 
 Current version: **2** (`protocol.Version`), the only one accepted (`protocol.MinVersion`). Each

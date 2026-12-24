@@ -14,7 +14,7 @@ the Réglages, Licences (Settings, Licenses) screen.
 | `golang.org/x/text` | `core/engine`, `internal/tui` | NFC normalization of paths (`SPEC.md` §7); on-screen width of characters in the terminal | none in the standard library |
 | `golang.org/x/sys` | `core/fsys`, inotify, `internal/tui` | system calls missing from `syscall` (`utimensat` on a symbolic link, inotify, terminal raw mode) | frozen `syscall` |
 | `github.com/BurntSushi/toml` | `core/config` | reading and writing the TOML configuration (`SPEC.md` §11); no transitive dependency | `pelletier/go-toml/v2` (equivalent, arbitrary choice) |
-| `golang.org/x/mobile` (`gobind` tool) | `mobile/` | required by `gomobile bind` (D3) | none |
+| `golang.org/x/mobile` (`gobind` tool) | `mobile/` | required by `gomobile bind` (D3), for Android and iOS | none |
 | `golang.org/x/net` | `core/discovery` | `dns/dnsmessage` (mDNS packets) and `ipv4`/`ipv6` (joining multicast groups per interface, receiving interface); same authors as the standard library, which vendors part of it (D12) | `hashicorp/mdns`, `grandcat/zeroconf` (broader); home-made DNS parsing (to be fuzzed) |
 | `rsc.io/qr` | `core/pairing` | generation of the pairing QR codes (level M) for the terminal, the panel (matrix) and SVG; no transitive dependency | `skip2/go-qrcode` (bigger, inactive); home-made encoder (Reed-Solomon to rewrite) |
 
@@ -24,6 +24,11 @@ translated to Go), `ncruces/julianday`, `golang.org/x/sys`.
 On macOS only, the daemon also links Apple's CoreServices framework, through cgo, for FSEvents
 (D57): part of the system, nothing to ship, no license to reproduce. Rejected: kqueue through
 `golang.org/x/sys` (one open file per watched file), `fsnotify` (kqueue as well).
+
+## iOS
+
+None: SwiftUI, Bonjour (`dnssd`), Network, the Keychain and AVFoundation (camera, QR codes) are part
+of the system. Xcode builds the project, without a generator (D69).
 
 ## Android
 

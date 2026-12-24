@@ -268,10 +268,38 @@ jobs:
           path: hlekkr-*-debug.apk
           if-no-files-found: error
 
+  # The simulator needs no signature: nothing here is to install (D69).
+  ios:
+    name: iOS tests
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Install gomobile
+        run: |
+          mobile="$(go list -m -f '{{.Version}}' golang.org/x/mobile)"
+          go install "golang.org/x/mobile/cmd/gomobile@$mobile" "golang.org/x/mobile/cmd/gobind@$mobile"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Test
+        run: |
+          mkdir views
+          TEST_RUNNER_GRAB_DIR="$PWD/views" make ios-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-views
+          path: views/*.png
+          if-no-files-found: error
+
   release:
     name: GitHub release
     if: github.ref_type == 'tag'
-    needs: [check, linux, macos, arch, android]
+    needs: [check, linux, macos, arch, android, ios]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

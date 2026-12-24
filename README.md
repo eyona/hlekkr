@@ -22,6 +22,7 @@ Website: [hlekkr.rvier.fr](https://hlekkr.rvier.fr), in English and in French.
 - Hub node (Raspberry Pi, port opening, dynamic DNS): [`docs/HUB.md`](docs/HUB.md)
 - Untrusted node, recovery sheet, restore: [`docs/UNTRUSTED-NODE.md`](docs/UNTRUSTED-NODE.md)
 - Android application: [`docs/ANDROID.md`](docs/ANDROID.md)
+- iOS application: [`docs/IOS.md`](docs/IOS.md)
 
 ## Status
 
@@ -63,6 +64,12 @@ Android application (Android SDK and NDK, `gomobile`):
 
 ```sh
 make android-apk  # android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+iOS application (a Mac with Xcode, `gomobile`):
+
+```sh
+make ios-test  # ios/Frameworks/Core.xcframework, then the tests on a simulator
 ```
 
 ## Installing (Arch, Omarchy)
@@ -239,6 +246,11 @@ and each screen: [`docs/ANDROID.md`](docs/ANDROID.md).
   <img src="docs/img/android-premiers-pas.png" alt="Android application: first page of the tour shown at first use" width="240">
   <img src="docs/img/android-reglages.png" alt="Android application: settings, with the permissions and the mobile data used" width="240">
 </p>
+
+## iOS application
+
+The same core and the same screens, while the application is open: iOS promises nothing in the
+background. No photo backup yet, and not tried on a real iPhone yet: [`docs/IOS.md`](docs/IOS.md).
 
 ## Terminal interface
 

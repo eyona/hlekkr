@@ -1,4 +1,4 @@
-// Package mobile binds the core for the Android app with gomobile
+// Package mobile binds the core for the Android and iOS apps with gomobile
 // (SPEC.md §10): the local API's JSON contract through Call, the event
 // stream through a listener. There is no second API: the app calls the same
 // routes as hlekkrctl (docs/API.md).
@@ -13,6 +13,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -27,7 +28,7 @@ import (
 )
 
 // SecretStore keeps the device's secrets (identity, folder keys); the app
-// backs it with the Android Keystore. Load returns nil or an empty array
+// backs it with the Android Keystore or the iOS Keychain. Load returns nil or an empty array
 // when the secret does not exist; saving an empty array deletes it.
 type SecretStore interface {
 	Load(name string) ([]byte, error)
@@ -81,7 +82,8 @@ func Brand() string {
 // in stateDir, creating it on first use with the given name. A phone does
 // not browse with Go's local discovery (the app uses NsdManager and reports
 // what it finds with DeviceFound), but announces itself, so that a computer
-// behind a firewall dials it (node.Options.Announce).
+// behind a firewall dials it (node.Options.Announce). On iOS the app does
+// both with Bonjour: the system refuses Go's multicast (D69).
 func Start(configDir, stateDir, name string, store SecretStore, events EventListener) (*Core, error) {
 	if store == nil {
 		return nil, errors.New("a secret store is required")
@@ -99,7 +101,7 @@ func Start(configDir, stateDir, name string, store SecretStore, events EventList
 		}
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
-	n, err := node.New(node.Options{Paths: paths, Log: log, Secrets: secrets{store}, Announce: true})
+	n, err := node.New(node.Options{Paths: paths, Log: log, Secrets: secrets{store}, Announce: runtime.GOOS != "ios"})
 	if err != nil {
 		return nil, err
 	}

@@ -50,9 +50,9 @@ Goals:
 
 - NAT traversal (hole punching), third-party relays, global discovery.
 - Intra-block differential synchronization (rsync), deduplication across files.
-- Windows, iOS. macOS came after version 1, for the daemon, `hlekkrctl` and the desktop
+- Windows. macOS came after version 1, for the daemon, `hlekkrctl` and the desktop
   application, built and tested by the CI and never run by a person (`docs/DECISIONS.md` D57,
-  D58).
+  D58). iOS too, while the application is open (section 10, D69).
 - Sharing with third parties, multi-user management, web interface.
 - Encryption at rest on trusted devices (disks are assumed to be encrypted by the OS). Untrusted
   nodes, on the other hand, store only encrypted data (section 14).
@@ -93,6 +93,7 @@ cmd/hlekkrctl/     command-line client
 mobile/            gomobile binding
 shell/             Quickshell plugin for Omarchy
 android/           Android application
+ios/               iOS application
 sim/               multi-node simulation bench
 docs/              DECISIONS.md, DEPENDENCIES.md, PROTOCOL.md, CRYPTO.md
 packaging/         systemd user unit, PKGBUILD, launchd agent and application bundle (macOS),
@@ -313,6 +314,17 @@ on the interface side.
 - **Binding with the core**: `mobile/` exposes the same JSON contract as the local API (section 11)
   and the same event stream; no second API.
 - No Google service required (no FCM).
+
+### iOS
+
+- Swift, SwiftUI, the same core as a framework through gomobile, the same `mobile/` contract; no
+  library but the system's. Same screens as on Android, except below.
+- **Storage**: the folders are in the application's Documents, which Files shows and where other
+  applications can open them.
+- **Background**: none is promised by the system. The core runs while the application is open;
+  when it is closed, what is under way is finished in the seconds iOS gives, and the core stops.
+- **Not there yet**: photo backup, waking up in the background, the recovery sheet and the
+  restore, a folder outside the application (D69).
 
 ## 11. Linux: daemon, local API, panel
 

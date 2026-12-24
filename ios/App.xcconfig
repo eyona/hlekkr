@@ -1,0 +1,13 @@
+// The names come from core/brand, and the version from the release:
+// mobile/ios_test.go checks both.
+BRAND_NAME = hlekkr
+BRAND_DISPLAY_NAME = Hlekkr
+MARKETING_VERSION = 0.14.3
+CURRENT_PROJECT_VERSION = 1
+
+// Who signs, to run on a real phone: ios/Signing.xcconfig, which git ignores,
+// says DEVELOPMENT_TEAM, and APP_ID if it is not the author who signs (an
+// identifier belongs to one Apple account).
+APP_ID = fr.rvier.hlekkr
+DEVELOPMENT_TEAM =
+#include? "Signing.xcconfig"

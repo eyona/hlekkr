@@ -2,10 +2,11 @@
 """Draws the app icon (D48, D51): docs/img/icone.svg, docs/img/logo.svg and the three
 layers of the Android adaptive icon, from one geometry, so that they stay identical.
 The website (D56) takes its stone and its runes from the same geometry:
-docs/img/pierre.svg and docs/img/runes.svg. Two pictures need rsvg-convert (librsvg) to be
+docs/img/pierre.svg and docs/img/runes.svg. Three pictures need rsvg-convert (librsvg) to be
 drawn: the macOS application's icon (D58), the tile inside the margin the icons of a Mac
-keep, packaging/macos/app.icns; and the icon of the Android app's page in a store (D59),
-the tile as it is, fastlane/metadata/android/en-US/images/icon.png.
+keep, packaging/macos/app.icns; the icon of the Android app's page in a store (D59),
+the tile as it is, fastlane/metadata/android/en-US/images/icon.png; and the iOS app's icon,
+the tile without its rounded corners, in ios/App/Assets.xcassets.
 
 Run from the repository root: `make icon`. The runes spell the project name, read
 from core/brand (the only place it is written), with the app's table (ui/Theme.kt).
@@ -25,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DRAWABLE = os.path.join(ROOT, "android/app/src/main/res/drawable")
 IMG = os.path.join(ROOT, "docs/img")
 ICNS = os.path.join(ROOT, "packaging/macos/app.icns")
+IOS_ICON = os.path.join(ROOT, "ios/App/Assets.xcassets/AppIcon.appiconset/icon.png")
 STORE_ICON = os.path.join(ROOT, "fastlane/metadata/android/en-US/images/icon.png")
 
 # Gruvbox, as the author's site.
@@ -365,6 +367,11 @@ def svg_tile_macos():
             + rest.replace("</svg>", "</g>\n</svg>"))
 
 
+def svg_tile_ios():
+    """The tile to its corners: iOS rounds them itself."""
+    return svg_tile().replace(' rx="112"', "")
+
+
 def png(svg, side):
     return subprocess.run(["rsvg-convert", "-w", str(side), "-h", str(side)],
                           input=svg.encode(), stdout=subprocess.PIPE, check=True).stdout
@@ -383,6 +390,7 @@ def icns(svg):
 # The pictures that are not text: they need rsvg-convert.
 PICTURES = {
     ICNS: lambda: icns(svg_tile_macos()),
+    IOS_ICON: lambda: png(svg_tile_ios(), 1024),
     STORE_ICON: lambda: png(svg_tile(), 512),
 }
 

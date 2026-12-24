@@ -125,7 +125,7 @@ func generate() ([]byte, error) {
 		}
 		name := c.name
 		if c.android {
-			name += " (application Android seulement)"
+			name += " (applications Android et iOS seulement)"
 		}
 		names[text] = append(names[text], name)
 	}

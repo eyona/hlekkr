@@ -42,6 +42,13 @@ the `hlekkr-` prefix and a version number.
   to a temporary file, `fsync`, then renamed. An empty secret deletes the file. Only this
   encryption at rest is done in Kotlin, with the system's primitives: all the cryptography of the
   protocol stays in the Go core.
+- iOS (`KeychainStore`): one generic password item per secret in the system's Keychain, which does
+  the encryption at rest; nothing is encrypted in Swift. Service: the application's identifier;
+  account: the name of the secret. Readable once the phone has been unlocked since it started, and
+  on this phone only (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`): a backup restored on
+  another phone does not carry the identity there. The Keychain outlives the application: on a
+  first use, what an earlier installation left there is deleted, so that an old identity never
+  comes back with an empty index.
 
 ### Dual signature
 
@@ -416,7 +423,7 @@ K_data  = HKDF-SHA-256(K, salt = "hlekkr-folder-v1", info("data"), 32 bytes)
   of them stays readable. The **current key**, the one used for sealing, is the key of the highest
   generation, then the smallest (bytewise order): as soon as they know the same keys, all devices
   choose the same one. An event reports two keys of the same generation.
-- Storage: `folder-keys` secret (§1: `0600` file on Linux, Keystore on Android).
+- Storage: `folder-keys` secret (§1: `0600` file on Linux, Keystore on Android, Keychain on iOS).
 
 ### 6.2 Opaque file identifier
 

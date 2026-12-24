@@ -32,3 +32,9 @@
 /packaging/arch/*.pkg.tar.zst
 /packaging/arch/src/
 /packaging/arch/pkg/
+
+# iOS application
+/ios/Frameworks/
+/ios/build/
+/ios/Signing.xcconfig
+xcuserdata/
