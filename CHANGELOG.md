@@ -9,6 +9,8 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 - Synchronize on a Mac the files whose accented name an application wrote decomposed, instead of
   reporting them in error (core)
+- Leave out of the synchronization what macOS keeps in folders (`.DS_Store`, `._*` files, the
+  Spotlight index and the trash of a disk) (core)
 
 ## [0.14.3] - 2026-12-17
 

@@ -221,9 +221,9 @@ folder key and its generation (section 14).
 ### File (index entry)
 
 Relative `path` (NFC-normalized, `/` separator; on macOS a decomposed name of the disk is read
-composed, D66), `type` (file, directory, symbolic link), `size`,
-`mtime`, `mode`, `deleted`, `version` (version vector per device), `blocks` (list of SHA-256 hashes
-of fixed-size 1 MiB blocks), `ancestors` (digests of the earlier contents this version was made
+composed, D66), `type` (file, directory, symbolic link), `size`, `mtime`, `mode`, `deleted`,
+`version` (version vector per device), `blocks` (list of SHA-256 hashes of fixed-size 1 MiB
+blocks), `ancestors` (digests of the earlier contents this version was made
 from, D62).
 
 ### Storage
@@ -245,7 +245,8 @@ from synchronization.
   another of the same size and the same date is seen (D63).
 - **File being written**: do not index a file whose size or mtime changed during hashing, or that
   disappeared between the listing and the reading (renamed, removed); retry later, with no error.
-  Android's media store temporaries (`.pending-*`, `.trashed-*`) are never synchronized.
+  Android's media store temporaries (`.pending-*`, `.trashed-*`) are never synchronized, nor is
+  what macOS leaves in folders (`.DS_Store`, `._*` and the like, D67).
 - **Index exchange**: on connection, send the entries modified since the last sequence number known
   to the peer; then, incremental updates.
 - **Decision** per file, by comparing version vectors: identical, remote newer (download), local
